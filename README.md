@@ -1,132 +1,79 @@
-<p align="center">
-  <a href="https://bastr.io/en/"><img src="docs/images/readme/bastrio-wordmark.png" width="340" alt="Bastrio" /></a>
-</p>
+# Bastrio
 
-# Bastrio — WebSSH, remote desktops, databases and Docker in your browser
+Bastrio is a browser workspace for people who look after remote systems. Open an SSH terminal and its file browser side by side, run a query against a saved database, or reach a machine behind NAT through Bastrio Connect. A team can keep its hosts in one workspace and choose who can use each resource.
 
-[Bastrio (Bastr.io)](https://bastr.io/en/) is a browser workspace for remote server management. Open an online SSH terminal, transfer files over SFTP, connect to RDP or VNC desktops, work with databases, and manage Docker hosts in one place. Saved connections, split views, shared workspaces and AI assistance keep related tasks together, with encrypted credential storage and account protection built into the workflow.
+[Open the workspace](https://bastr.io/workspace/?lang=en) · [Try a guest connection](https://bastr.io/en/#connect) · [简体中文](docs/readme/README.zh-CN.md)
 
-[Open workspace](https://bastr.io/workspace/) · [Read the guides](docs/articles/README.md) · [Website](https://bastr.io/en/)
+![Bastrio workspace with three sample hosts and an SSH address entered in Quick Connect](docs/images/readme/en/workspace.png)
 
-English · [简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md) · [Deutsch](docs/readme/README.de.md) · [Français](docs/readme/README.fr.md) · [Português](docs/readme/README.pt.md) · [العربية](docs/readme/README.ar.md)
+## Open your first session
 
-## A workspace that follows the task
+1. **Open the workspace and sign in.** Save the recovery key offline when you create an account. For a one-off session to a service you can access, enter a host, `host:port` or a connection URI in **Quick Connect**. For example, replace `ssh://demo@build.example.test:22` with your own SSH destination. Quick Connect shows the detected protocol before you connect.
+2. **Save a connection you use often.** Choose **+ (Add Host)** in **Hosts**. Pick the connection type, enter the address and credentials, and save. SSH accepts a password or private key. Unlock the credential vault with your login password when prompted.
+3. **Work across sessions.** You can group hosts in folders or bring an existing inventory into **All features → Import & export**. Open a host from the sidebar. In an SSH session, open **Files** to transfer or edit a file. Use the session tabs to switch tasks, or **Layout** to keep two views on screen.
 
-Start with a host, open its terminal, inspect a configuration file, check the database and review a container without rebuilding your connection context in several applications. Bastrio brings the tools next to the work: a host sidebar, session tabs, split layouts, file and database panels, and dedicated Docker and AI views.
+For a temporary connection without an account, use the guest form on the website. It shows which protocols are open and how much time is available. Guest sessions reach public destinations and do not add entries to **Hosts**.
 
-![Bastrio browser workspace with SSH terminal and SFTP file manager in a split layout](docs/images/readme/split-workspace.png)
+## Connections and network paths
 
-| Area | What you can do from the UI |
+| Task | What you can open |
 | --- | --- |
-| Hosts and sessions | Save connections, organize folders, filter connection types, reopen recent sessions, and arrange tabs or split views. |
-| WebSSH and remote commands | Use SSH password or private-key authentication, a browser terminal, quick commands, search and reconnect controls. WinRM and Telnet connection types are also available where enabled. |
-| SFTP, FTP and FTPS | Browse directories, upload and download files, create folders, rename files, and edit supported text files beside a terminal. |
-| RDP and VNC | Open remote desktops in the browser, with session controls, clipboard tools and keyboard shortcuts. The target needs an accessible RDP or VNC service. |
-| Database client | Connect to PostgreSQL, MySQL/MariaDB, SQL Server, Redis and MongoDB. Use the engine's data browser and available query, editing and backup tools. |
-| Docker | Add an existing SSH host, discover containers, view resource usage, and work with containers, Compose projects, images, volumes and networks. Use application templates or supported custom image and Compose workflows. |
-| Network paths | Choose an available regional proxy route, configure your own proxy, or use an SSH jump host. |
-| Shared workspaces | Switch between personal and team workspaces, invite members, and grant access to selected resources. |
-| AI and MCP | Ask for help beside terminal or database work, or connect an MCP client to the resources you authorize. |
-| Encrypted Runbooks and Cloud Storage | Organize working documents, encrypt sensitive runbooks with a separate password, and manage files in your available storage. |
+| Shell and remote commands | SSH, WinRM and Telnet. For SSH, you can share a terminal by link or review a session replay when recording is enabled. |
+| File transfer | SFTP, FTP and FTPS. Browse directories, upload and download files, rename items, and open supported text files in the editor. |
+| Remote desktop | RDP and VNC. Open a graphical session to a machine running the corresponding remote desktop service. |
+| Databases | Browse objects or data, run queries, and use the editing and backup actions available for the engine and database user. |
 
-Available protocols, Docker actions, database writes, AI usage and storage depend on your account, workspace permissions and the connected service. The current interface shows what is available for your session.
+The **Add Host** database picker includes PostgreSQL, MySQL, MariaDB, SQL Server, Oracle, ClickHouse, CockroachDB, TiDB, OceanBase (MySQL), openGauss, DM8 and KingbaseES. It also offers Redis, MongoDB, Elasticsearch and OpenSearch.
 
-## Encryption and access you control
+<details>
+<summary>View the database connection types</summary>
 
-Bastrio combines encrypted storage with visible account and connection controls:
+<img src="docs/images/readme/en/database-types.png" width="580" alt="Database options in Add Host, with PostgreSQL selected" />
 
-- **Encrypted connection credentials.** Saved connection passwords and private keys are protected at rest with AES-256-GCM.
-- **Protected transport.** Use Bastr.io over HTTPS. SSH/SFTP and FTPS provide encrypted remote transport; choose a secure protocol appropriate to the destination.
-- **Account protection.** Enable two-factor authentication and keep your recovery key offline. The recovery workflow helps restore access to encrypted connection credentials after a password reset.
-- **Encrypted runbooks.** Choose encrypted mode and a separate document password for sensitive notes. Confirm encryption and saving in the editor, and keep the document password safe.
-- **Controlled AI access.** MCP API keys have selected permissions, expiry and revocation controls. Review browser approval requests before allowing sensitive operations, and manage server credentials through the workspace UI.
+</details>
 
-These protections work together with the permissions and security of your remote systems. Keep recovery material and real credentials out of shared documents, screenshots and AI conversations.
+For a reachable service, the connection form lets you select an egress route, a configured proxy or an SSH jump host. For a computer behind NAT, open **All features → Connect agents**. Choose a configured official relay or set up your own, install Bastrio Connect on the computer, then approve it in the workspace. Its services appear in **Hosts**.
 
-## WebSSH, database and Docker tool alternatives
+## Docker, hosting and diagnostics
 
-Bastrio is useful when your main requirement is a shared browser workflow across several kinds of remote resource. If you are comparing a Termius alternative, a browser alternative to FinalShell or Xshell, a Navicat-style database client, or a Portainer alternative for Docker over SSH, start with the task you need to complete.
+- **Docker** connects through an authorized SSH host. Inspect container logs and resource usage, manage Compose projects, and browse images, volumes and networks. Docker access is enabled for selected user groups.
+- **Hosting** lets an organization register a name under an available root domain, add DNS records, and publish a container port, host or folder as a site. The same panel tracks sites and HTTPS certificates. Available roots and quotas follow the workspace account.
+- **Online tools** run HTTP, DNS and TLS checks from selected regional nodes and provide WHOIS/RDAP lookups. The **Developer toolbox** runs locally in the browser for tasks such as formatting JSON, comparing text, generating hashes and checking cron schedules.
 
-| Tools you may be comparing | When to consider Bastrio | Detailed guide |
-| --- | --- | --- |
-| Termius, FinalShell, MobaXterm, Xshell, SecureCRT and PuTTY | You want browser SSH, saved hosts, split sessions and nearby file tools. Check any desktop scripting or X11 requirements separately. | [SSH tools and browser workspaces](docs/articles/en/ssh-tools-browser-workspace.md) |
-| WinSCP, FileZilla, Xftp and Cyberduck | You want SFTP or FTP/FTPS transfers and text editing alongside your remote session. | [FTP/SFTP tools and workflow](docs/articles/en/ftp-sftp-tools-browser-workflow.md) |
-| Navicat, DBeaver, DataGrip, pgAdmin, Redis Insight and MongoDB Compass | You want a browser database client next to your hosts. Choose by engine, query, editing and backup needs. | [Remote database tools](docs/articles/en/remote-database-tools-comparison.md) |
-| Apache Guacamole, TeamViewer, AnyDesk and ToDesk | You need browser access to an existing RDP/VNC destination. Attended remote assistance and desktop gateways have different connection requirements. | [Browser remote desktops](docs/articles/en/browser-remote-desktop-tools.md) |
-| Portainer, Dockge and Docker Desktop | You want to manage remote Docker and Compose resources through an existing SSH host. Local container development and cluster administration are separate selection criteria. | [Docker management by scenario](docs/articles/en/docker-management-tools-by-scenario.md) |
-| MCP workflows alongside SSH, database and Docker tools | You want an AI client to discover and operate authorized resources with permissions and approval controls. | [MCP remote management](docs/articles/en/mcp-remote-management-tools.md) |
+<details>
+<summary>See the JSON formatter with a sample release manifest</summary>
 
-These are workflow comparisons. Feature coverage varies by product, edition and configuration; the linked guides explain where a specialist tool may fit better.
+<img src="docs/images/readme/en/json-formatter.png" width="680" alt="Developer toolbox validating a one-line release manifest and displaying the formatted JSON" />
 
-## Get started in the browser
+</details>
 
-1. Visit [bastr.io](https://bastr.io/en/). Use an available guest connection for a temporary session, or sign in to save and organize your work.
-2. Choose a connection type and enter the destination in **Quick Connect** or add it under **Hosts**. Enter passwords and private keys only in the connection form.
-3. Select a proxy or SSH jump host if the destination needs a specific network path.
-4. Open the session. Use **Files**, the database panel or **Docker** for the next task, and arrange related sessions with the layout controls.
-5. For team work, select the right workspace and share the resources members need. Enable two-factor authentication and save recovery material before relying on the account for daily access.
+## Team access, files and notes
 
-Guest access has its own availability and allowance. Saved hosts, team features and some tools require sign-in or an eligible account.
+Switch workspaces to work with a different team. Workspace owners can invite members and grant access to individual resources. **Workspace activity** records who performed an action. **Command guard** lets the workspace review or block terminal commands that match its rules.
 
-## Docker management over SSH
+**Cloud Storage** collects uploads, cached downloads, editor snapshots and supported database backups. The file list shows the source and remaining retention time. You can download a file, share it or move it to Trash.
 
-Open **Docker** in the workspace and select an SSH host you can access. The Docker view brings containers, Compose, images, volumes, networks and task progress together. You can inspect container state and resource use, perform supported lifecycle actions, and start a deployment from the available application templates, a custom image or a supported Compose configuration.
+<img src="docs/images/readme/en/cloud-storage.png" width="550" alt="Cloud Storage listing three sample release files with their retention times and file actions" />
 
-If Docker is missing, the interface can guide installation on supported Linux hosts after you review and confirm the proposed action. Availability depends on the host, your permissions and the current feature access. See the [Docker comparison guide](docs/articles/en/docker-management-tools-by-scenario.md) for a practical evaluation workflow.
+Use **Encrypted Notes** for a runbook that needs its own password. Write in Markdown, preview it, then encrypt and save. The note body is encrypted. Titles and tags remain visible to the service. Saved host credentials have a separate vault and use AES-256-GCM at rest. Under **Settings → Account & security** you can enable two-factor authentication and review signed-in devices. [SSH credential and session security](https://bastr.io/en/articles/secure-online-ssh/)
 
-## Connect AI clients through MCP
+## AI assistant and MCP
 
-Bastrio supports Model Context Protocol (MCP) connections from clients such as Claude Code, Codex, Cursor and VS Code. MCP complements the built-in AI assistant: it lets your chosen client work with authorized hosts, files, databases and network paths.
+The built-in **AI Assistant** can follow the focused session or open a general chat. **AI CLI** is available for working with Codex or Claude Code inside supported SSH sessions. To connect an external MCP client, use Bastrio’s Streamable HTTP endpoint at `https://bastr.io/api/mcp`.
 
-1. Open **Tools → MCP API Keys** in the workspace.
-2. Create a key with the permissions and expiry your client needs.
-3. Select the client and use the connection instructions shown on that page.
-4. Keep the key in the client's supported secret or environment configuration. Review approval requests in the browser and revoke access when it is no longer needed.
+- **OAuth.** In a client that supports it, add the endpoint and review the browser consent screen. You can revoke access in **Connected Apps (OAuth)**.
+- **API key.** Open **MCP API keys → Create Key**, select permissions and an expiry, and store the key in the client’s secret settings. For example, a client that only reads the host list and database data can request `assets:read` and `database:read`.
 
-Use the endpoint shown in your account. Available tools depend on the granted permissions; the client should discover them from the MCP service. Read the [MCP guide](docs/articles/en/mcp-remote-management-tools.md) for examples of how this fits with SSH, database and Docker work.
+Once connected, try asking your client to list the hosts in your workspace. The client starts with `identity.get` and discovers tools through `tools/list`. If an operation returns `approval_required`, review the linked request in the browser. **Operation Records** shows the operation history.
 
-For plugin installation and direct Cursor configuration, see the [Bastrio MCP plugin guide](docs/plugin-install.md). This repository includes `plugin.json` and `mcp.json` at its root for compatible plugin clients and directory scanners.
+<img src="docs/images/readme/en/mcp-permissions.png" width="580" alt="MCP key form with only the host and database read permissions selected" />
 
-## Six practical guides, ten languages
+[Client setup and plugin installation](docs/plugin-install.md) · [MCP key management](https://bastr.io/workspace/integrations/mcp/api-keys)
 
-The [guide library](docs/articles/README.md) contains the six published comparisons in English, Simplified Chinese, Traditional Chinese, Spanish, German, French, Japanese, Korean, Malay and Russian. Each version keeps the existing article text, illustrations, FAQ and a link to its original Bastr.io page.
+## Guides and project information
 
-[English guides](docs/articles/en/README.md) · [简体中文指南](docs/articles/zh/README.md) · [繁體中文指南](docs/articles/zh-TW/README.md) · [日本語](docs/articles/ja/README.md) · [한국어](docs/articles/ko/README.md) · [Español](docs/articles/es/README.md) · [Deutsch](docs/articles/de/README.md) · [Français](docs/articles/fr/README.md) · [Bahasa Melayu](docs/articles/ms/README.md) · [Русский](docs/articles/ru/README.md)
+This repository contains the public guides and the MCP plugin manifests. [Browse the guides by language](docs/articles/README.md) · [Plugin manifest](plugin.json) · [MCP configuration](mcp.json)
 
-## Frequently asked questions
+[Website](https://bastr.io/en/) · [Support](mailto:sup@bastr.io) · [Report an issue](https://github.com/cihalqe/bastrio/issues) · [Repository license (GPLv3)](https://www.gnu.org/licenses/gpl-3.0.html)
 
-### What is Bastrio?
-
-Bastrio is a browser workspace that combines WebSSH, file transfer, RDP/VNC, databases, Docker management, shared resources and AI assistance. It is designed for developers and operators who work across several remote systems.
-
-### Can Bastrio replace Termius, FinalShell or MobaXterm?
-
-Bastrio provides a browser workflow for common SSH and file-management tasks. Evaluate the desktop features you rely on, such as local shell integration, macros or X11, before changing tools. The [SSH comparison](docs/articles/en/ssh-tools-browser-workspace.md) helps you choose by scenario.
-
-### Is Bastrio a browser alternative to Navicat or DBeaver?
-
-It can serve common remote database workflows for PostgreSQL, MySQL/MariaDB, SQL Server, Redis and MongoDB. Available operations vary by engine and permissions. Advanced modeling, synchronization and specialized development workflows should be evaluated against your requirements.
-
-### Is Bastrio a Portainer alternative?
-
-For users who want Docker host and Compose management beside SSH, files and databases, Bastrio offers a browser workflow over an existing SSH connection. Compare the [Docker guide](docs/articles/en/docker-management-tools-by-scenario.md) with your environment and deployment needs.
-
-### Do I need to install a desktop client?
-
-You can use the workspace from a supported browser. The target still needs a reachable SSH, file-transfer, remote-desktop or database service and valid access credentials.
-
-### How are connection credentials and sensitive notes protected?
-
-Saved connection credentials use AES-256-GCM encryption at rest, and Bastr.io uses HTTPS for browser access. Sensitive runbooks support encrypted saving with a separate document password. Two-factor authentication, recovery material and resource permissions provide additional controls.
-
-### Can I start without an account?
-
-Use a guest connection when the homepage offers it. Guest access, protocols and time allowances can change; sign in for saved connections and the tools available to your account.
-
-## Contact and project information
-
-Website: [bastr.io](https://bastr.io/en/) · Support: [sup@bastr.io](mailto:sup@bastr.io) · [Report an issue](https://github.com/cihalqe/bastrio/issues)
-
-This repository contains Bastrio's public product documentation and guides. Suggestions and corrections are welcome. Share only non-sensitive examples in issues and pull requests.
-
-License: [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html).
+[简体中文](docs/readme/README.zh-CN.md) · [繁體中文](docs/readme/README.zh-TW.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Español](docs/readme/README.es.md) · [Deutsch](docs/readme/README.de.md) · [Français](docs/readme/README.fr.md) · [Português](docs/readme/README.pt.md) · [العربية](docs/readme/README.ar.md)
