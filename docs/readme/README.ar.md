@@ -4,6 +4,8 @@
 
 # Bastrio — ‏WebSSH وأسطح المكتب وقواعد البيانات وDocker من المتصفح
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cihalqe-bastrio-700d92e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cihalqe-bastrio-700d92e1)
+
 [Bastrio (Bastr.io)](https://bastr.io/en/) مساحة عمل في المتصفح لإدارة الخوادم البعيدة. افتح طرفية SSH عبر الويب، وانقل الملفات باستخدام SFTP، واتصل بسطح مكتب RDP أو VNC، واعمل على قواعد البيانات ومضيفات Docker في مكان واحد. تجمع الاتصالات المحفوظة وعلامات التبويب وتقسيم العرض ومساحات الفريق ومساعدة الذكاء الاصطناعي المهام المرتبطة، مع تخزين مشفر لبيانات الاتصال وحماية للحساب.
 
 [فتح مساحة العمل](https://bastr.io/workspace/) · [مكتبة الأدلة](../articles/README.md) · [الموقع بالإنجليزية](https://bastr.io/en/)

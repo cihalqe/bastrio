@@ -1,5 +1,7 @@
 # Bastrio
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cihalqe-bastrio-700d92e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cihalqe-bastrio-700d92e1)
+
 Bastrio 是一个浏览器远程管理工作区。你可以并排打开 SSH 终端和文件浏览器，查询已保存的数据库，也可以通过 Bastrio Connect 连接 NAT 后的电脑。团队可以把主机放在同一个工作区，并为每项资源指定可访问的成员。
 
 [打开工作区](https://bastr.io/workspace/?lang=zh) · [试用访客连接](https://bastr.io/zh/#connect) · [English](../../README.md)

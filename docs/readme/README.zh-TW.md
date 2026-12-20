@@ -4,6 +4,8 @@
 
 # Bastrio：在瀏覽器中使用 WebSSH、遠端桌面、資料庫與 Docker
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cihalqe-bastrio-700d92e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cihalqe-bastrio-700d92e1)
+
 [Bastrio（Bastr.io）](https://bastr.io/zh-TW/) 是用於管理遠端伺服器的瀏覽器工作區。你可以在同一個地方開啟線上 SSH 終端機、透過 SFTP 傳輸檔案、連線至 RDP 或 VNC 遠端桌面、操作資料庫，以及管理 Docker 主機。已儲存的連線、分割畫面、共享工作區與 AI 輔助讓相關工作保持連貫，連線認證資訊的加密儲存與帳戶保護也整合在日常操作流程中。
 
 [開啟工作區](https://bastr.io/workspace/) · [閱讀指南](../articles/README.md) · [官方網站](https://bastr.io/zh-TW/)

@@ -4,6 +4,8 @@
 
 # Bastrio — WebSSH, Remote-Desktops, Datenbanken und Docker im Browser
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cihalqe-bastrio-700d92e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cihalqe-bastrio-700d92e1)
+
 [Bastrio (Bastr.io)](https://bastr.io/de/) ist ein Browser-Arbeitsbereich für die Verwaltung entfernter Server. Öffnen Sie ein Online-SSH-Terminal, übertragen Sie Dateien per SFTP, verbinden Sie sich mit RDP- oder VNC-Desktops, arbeiten Sie mit Datenbanken und verwalten Sie Docker-Hosts an einem Ort. Gespeicherte Verbindungen, geteilte Ansichten, gemeinsame Arbeitsbereiche und KI-Unterstützung halten zusammengehörige Aufgaben beieinander. Verschlüsselte Anmeldedaten und Kontoschutz sind dabei Teil des Arbeitsablaufs.
 
 [Arbeitsbereich öffnen](https://bastr.io/workspace/) · [Anleitungen lesen](../articles/README.md) · [Website](https://bastr.io/de/)

@@ -4,6 +4,8 @@
 
 # Bastrio — WebSSH、リモートデスクトップ、データベース、Docker をブラウザで
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cihalqe-bastrio-700d92e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cihalqe-bastrio-700d92e1)
+
 [Bastrio（Bastr.io）](https://bastr.io/ja/) は、リモートサーバー管理のためのブラウザワークスペースです。オンライン SSH ターミナル、SFTP によるファイル転送、RDP・VNC のリモートデスクトップ、データベース操作、Docker ホストの管理を一か所で行えます。接続の保存、画面分割、共有ワークスペース、AI の支援で関連する作業をまとめながら、認証情報の暗号化保存とアカウント保護も日々の操作に組み込めます。
 
 [ワークスペースを開く](https://bastr.io/workspace/) · [ガイドを読む](../articles/README.md) · [公式サイト](https://bastr.io/ja/)
