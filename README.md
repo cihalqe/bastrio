@@ -1,5 +1,7 @@
 # Bastrio
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cihalqe-bastrio-700d92e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cihalqe-bastrio-700d92e1)
+
 Bastrio is a browser workspace for people who look after remote systems. Open an SSH terminal and its file browser side by side, run a query against a saved database, or reach a machine behind NAT through Bastrio Connect. A team can keep its hosts in one workspace and choose who can use each resource.
 
 [Open the workspace](https://bastr.io/workspace/?lang=en) · [Try a guest connection](https://bastr.io/en/#connect) · [简体中文](docs/readme/README.zh-CN.md)

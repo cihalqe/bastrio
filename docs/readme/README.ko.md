@@ -4,6 +4,8 @@
 
 # Bastrio — 브라우저에서 사용하는 WebSSH, 원격 데스크톱, 데이터베이스, Docker
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-cihalqe-bastrio-700d92e1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-cihalqe-bastrio-700d92e1)
+
 [Bastrio(Bastr.io)](https://bastr.io/ko/)는 원격 서버 관리를 위한 브라우저 워크스페이스입니다. 온라인 SSH 터미널을 열고, SFTP로 파일을 전송하고, RDP나 VNC 데스크톱에 연결하고, 데이터베이스와 Docker 호스트를 한곳에서 관리할 수 있습니다. 저장된 연결, 분할 화면, 공유 워크스페이스, AI 지원으로 관련 작업을 이어서 처리하면서 자격 증명 암호화 저장과 계정 보호 기능도 함께 사용할 수 있습니다.
 
 [워크스페이스 열기](https://bastr.io/workspace/) · [가이드 읽기](../articles/README.md) · [웹사이트](https://bastr.io/ko/)
